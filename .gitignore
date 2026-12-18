@@ -1,0 +1,7 @@
+.claude/
+tools/*-cache.json
+tools/*.log
+tools/*.out
+tools/year-flags.json
+tools/raw-changes.txt
+tools/extra-changes.txt
