@@ -153,22 +153,12 @@
   yFrom.addEventListener('input', onRange);
   yTo.addEventListener('input', onRange);
 
-  var DECADES = [[YMIN, YMAX, 'All years'], [1950, 1969, '50s and 60s'], [1970, 1979, '70s'], [1980, 1989, '80s'], [1990, 1999, '90s'], [2000, 2009, '2000s'], [2010, 2019, '2010s'], [2020, YMAX, 'Since 2020']];
-  DECADES.filter(function (d) { return d[1] >= YMIN && d[0] <= YMAX; }).forEach(function (d) {
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = d[2];
-    b.addEventListener('click', function () { st.from = Math.min(YMAX, Math.max(YMIN, d[0])); st.to = Math.max(st.from, Math.min(YMAX, d[1])); changed(); });
-    $('decades').appendChild(b);
-  });
-
   var chipEls = {};
   PRESENT.forEach(function (g) {
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'chip';
-    b.innerHTML = '<span></span><small></small>';
-    b.firstChild.textContent = g;
+    b.textContent = g;
     b.addEventListener('click', function () {
       var i = st.genres.indexOf(g);
       if (i >= 0) st.genres.splice(i, 1); else st.genres.push(g);
@@ -189,15 +179,12 @@
     renderRange();
     PRESENT.forEach(function (g) {
       chipEls[g].setAttribute('aria-pressed', st.genres.indexOf(g) >= 0 ? 'true' : 'false');
-      var n = 0;
-      SONGS.forEach(function (s) { if (s.y >= st.from && s.y <= st.to && s.g.indexOf(g) >= 0) n++; });
-      chipEls[g].lastChild.textContent = n;
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-app]'), function (b) {
       b.setAttribute('aria-pressed', b.dataset.app === st.app ? 'true' : 'false');
     });
     var n = pool().length;
-    $('matchCount').textContent = n === 0 ? 'No songs match. Pick more years or genres.' : n === 1 ? '1 song matches' : n + ' songs match';
+    $('matchCount').textContent = n === 0 ? 'No songs match. Pick more years or genres.' : '';
     $('pickBtn').disabled = n === 0;
   }
 
