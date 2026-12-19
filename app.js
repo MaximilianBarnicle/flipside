@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var GENRES = ['Pop', 'Rock', "Rock 'n' Roll", 'Hip-Hop', 'R&B & Soul', 'Dance & Electronic', 'Indie & Alternative', 'Metal & Punk', 'Country & Folk', 'Latin', 'K-Pop', 'German'];
+  var GENRES = ['Pop hits', 'Rock', 'Hip-Hop & R&B', 'Party & Dance', 'German & Schlager', 'Latin', 'Country', 'K-Pop', 'Indie'];
   var APPS = { apple: 'Apple Music', spotify: 'Spotify', youtube: 'YouTube Music' };
   var SONGS = (window.SONGS || []).filter(function (s) { return s && s.k && s.t && s.a && s.y && s.g && s.g.length; });
   var $ = function (id) { return document.getElementById(id); };
@@ -17,7 +17,7 @@
   SONGS.forEach(function (s) { byId[s.k] = s; });
 
   // ---------- settings ----------
-  var KEY = 'flipside.v3';
+  var KEY = 'flipside.v4';
   var FP = SONGS.length + ':' + YMIN + ':' + YMAX;
   var st = { app: 'apple', from: YMIN, to: YMAX, genres: PRESENT.slice(), played: [], cur: null, nxt: null, flip: 0 };
   try {

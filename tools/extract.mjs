@@ -5,7 +5,7 @@ let data;
 try { data = JSON.parse(txt); } catch { data = JSON.parse(txt.slice(txt.indexOf('['), txt.lastIndexOf(']') + 1)); }
 if (!Array.isArray(data) && data.result) data = data.result;
 const un = (s) => String(s).replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").trim();
-const GEN = ['Pop', 'Rock', "Rock 'n' Roll", 'Hip-Hop', 'R&B & Soul', 'Dance & Electronic', 'Indie & Alternative', 'Metal & Punk', 'Country & Folk', 'Latin', 'K-Pop', 'German'];
+const GEN = ['Pop hits', 'Rock', 'Hip-Hop & R&B', 'Party & Dance', 'German & Schlager', 'Latin', 'Country', 'K-Pop', 'Indie'];
 const seen = new Map(); const per = {}; const changes = [];
 for (const slice of data) {
   per[slice.id] = slice.songs.length;
