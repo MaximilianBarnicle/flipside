@@ -5,9 +5,9 @@ const map = (g, y) => ({
   'Pop': 'Pop hits', 'Rock': 'Rock', "Rock 'n' Roll": 'Rock', 'Metal & Punk': 'Rock',
   'Hip-Hop': 'Hip-Hop & R&B', 'R&B & Soul': y >= 1990 ? 'Hip-Hop & R&B' : 'Pop hits',
   'Dance & Electronic': 'Party & Dance', 'Indie & Alternative': 'Indie', 'Country & Folk': 'Country',
-  'Latin': 'Latin', 'K-Pop': 'K-Pop', 'German': 'German & Schlager',
+  'Latin': 'Latin', 'K-Pop': 'K-Pop', 'German': 'German',
 }[g] || g);
-const NEW = new Set(['Pop hits', 'Rock', 'Hip-Hop & R&B', 'Party & Dance', 'German & Schlager', 'Latin', 'Country', 'K-Pop', 'Indie']);
+const NEW = new Set(['Pop hits', 'Rock', 'Hip-Hop & R&B', 'Party & Dance', 'German', 'Latin', 'Country', 'K-Pop', 'Indie']);
 const fix = (s) => { s.g = [...new Set(s.g.map((g) => (NEW.has(g) ? g : map(g, s.y))))]; return s; };
 for (const f of ['tools/raw.json', 'tools/extra.json', 'tools/alle-extra.json']) {
   fs.writeFileSync(f, JSON.stringify(JSON.parse(fs.readFileSync(f, 'utf8')).map(fix)));

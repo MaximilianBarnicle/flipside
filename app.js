@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var GENRES = ['Pop hits', 'Rock', 'Hip-Hop & R&B', 'Party & Dance', 'German & Schlager', 'Latin', 'Country', 'K-Pop', 'Indie'];
+  var GENRES = ['Pop hits', 'Rock', 'Hip-Hop & R&B', 'Party & Dance', 'German', 'Latin', 'Country', 'K-Pop', 'Indie'];
   var APPS = { apple: 'Apple Music', spotify: 'Spotify', youtube: 'YouTube Music' };
   var SONGS = (window.SONGS || []).filter(function (s) { return s && s.k && s.t && s.a && s.y && s.g && s.g.length; });
   var $ = function (id) { return document.getElementById(id); };
