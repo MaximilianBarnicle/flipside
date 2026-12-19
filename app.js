@@ -237,7 +237,7 @@
     $('game').hidden = false;
     document.body.dataset.side = String(st.flip || 0);
     setThemeColor();
-    var rev = !!st.revealed;
+    var rev = true; // answers always shown: the phone is in the music app while the others listen
     $('panel').classList.toggle('revealed', rev);
     $('vYear').textContent = rev ? s.y : '';
     $('vTitle').textContent = rev ? s.t : '';
