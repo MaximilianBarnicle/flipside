@@ -214,6 +214,20 @@ details.full[open] summary svg{transform:rotate(180deg)}
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
   .disc.on{animation:none}
 }
+
+@media(max-width:899px) and (orientation:portrait){
+  html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+  .setup{height:100vh;height:100dvh;display:flex;flex-direction:column;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom))}
+  .setup-head{min-height:0;padding:6px 0 clamp(8px,2.4dvh,26px)}
+  .setup .wordmark{font-size:clamp(2.9rem,min(15vw,9dvh),7.6rem)}
+  .block{padding:clamp(10px,2.2dvh,22px) 0}
+  .block h2{margin-bottom:clamp(6px,1.3dvh,14px)}
+  .chips{gap:clamp(6px,1dvh,8px)}
+  .chip{padding:clamp(7px,1.15dvh,10px) 15px}
+  .start{margin-top:auto;padding:clamp(10px,2dvh,24px) 0 0}
+  .start .count:empty{display:none}
+  .game{height:100vh;height:100dvh;min-height:0;overflow:hidden;align-content:space-between}
+}
 </style>
 </head>
 <body data-side="0">
@@ -301,7 +315,7 @@ details.full[open] summary svg{transform:rotate(180deg)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="songs.js?v=20261219205331"></script>
-<script src="app.js?v=20261219205331"></script>
+<script src="songs.js?v=20261219210331"></script>
+<script src="app.js?v=20261219210331"></script>
 </body>
 </html>

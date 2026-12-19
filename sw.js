@@ -1,5 +1,5 @@
 // Offline support: the app shell and song list are cached; the network is tried first so updates arrive at once.
-const CACHE = 'flipside-20261219205331';
+const CACHE = 'flipside-20261219210331';
 const SHELL = ['./', 'index.html', 'app.js', 'songs.js', 'fonts/archivo.css', 'fonts/archivo-latin.woff2', 'fonts/archivo-latin-ext.woff2', 'icons/apple-touch-icon.png', 'manifest.webmanifest'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', (e) => {
