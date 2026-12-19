@@ -3,11 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://itunes.apple.com; media-src https: data:; img-src https: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src https://itunes.apple.com; media-src https: data:; img-src https: data:; style-src 'self' 'unsafe-inline'; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="theme-color" content="#2747D8">
 <meta name="description" content="A music quiz: hear a song, then name the year, the title and the artist.">
 <title>Flipside: the music quiz</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23FFB81C'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%232747D8'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Flipside">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
 <link rel="preload" href="fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/archivo.css">
 <style>
@@ -19,7 +26,8 @@
 }
 body[data-side="1"]{--side:var(--marigold);--on:var(--black);--line:rgba(0,0,0,.22);--veil:rgba(0,0,0,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;overscroll-behavior-y:none}
+button,.chip,.btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{min-height:100vh;min-height:100dvh;background:var(--side);color:var(--on);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;transition:background-color .55s var(--ease),color .55s var(--ease);overflow-x:hidden}
 button,input,a{font:inherit;color:inherit}
 button{border:0;background:none;cursor:pointer;touch-action:manipulation}
@@ -294,7 +302,7 @@ details.full[open] summary svg{transform:rotate(180deg)}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="songs.js?v=202612192026"></script>
-<script src="app.js?v=202612192026"></script>
+<script src="songs.js?v=202612192034"></script>
+<script src="app.js?v=202612192034"></script>
 </body>
 </html>

@@ -113,8 +113,17 @@
     var c = s.u || appleCache[s.k];
     return c && c !== 'pending' && c !== 'none' ? c : 'https://music.apple.com/search?term=' + q;
   }
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var STANDALONE = window.navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
   function openSong(s) {
     var url = songUrl(s);
+    if (IOS) {
+      // app links open the installed app directly, also from the home-screen version, and Flipside stays where it is
+      if (st.app === 'apple') url = url.replace(/^https:\/\//, 'music://');
+      else if (st.app === 'spotify') url = 'spotify:search:' + encodeURIComponent(query(s));
+      location.href = url;
+      return;
+    }
     var w = window.open(url, '_blank', 'noopener');
     if (!w) location.href = url;
   }
@@ -280,4 +289,6 @@
 
   if (st.cur && byId[st.cur]) showSong(false); else showMenu();
   prefetchNext();
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(function () {});
+  if (STANDALONE) document.documentElement.classList.add('standalone');
 })();
