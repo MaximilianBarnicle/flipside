@@ -1,8 +1,8 @@
 {
- "total": 1587,
- "kept": 1575,
- "pre2000": 712,
- "since2000": 863,
+ "total": 1640,
+ "kept": 1626,
+ "pre2000": 713,
+ "since2000": 913,
  "misses": [
   "The Shirelles - Will You Love Me Tomorrow (1960)",
   "Little Eva - The Loco-Motion (1962)",
@@ -15,7 +15,8 @@
   "Machine Gun Kelly - bloody valentine (2020)",
   "Jung Kook feat. Latto - Seven (2023)",
   "Andreas Bourani - Ein Hoch auf uns (2014)",
-  "Peter Fox - Weiße Fahnen (2023)"
+  "Peter Fox - Weiße Fahnen (2023)",
+  "Israel Kamakawiwo'ole - Somewhere Over the Rainbow (1993)"
  ],
  "weak": [
   "Trio - Da Da Da => Trio - Da Da Da ich lieb dich nicht du liebst mich nicht aha aha aha [Triologie - The Best Of Trio] sc=70",
@@ -28,6 +29,7 @@
   "Enrique Iglesias feat. Descemer Bueno & Gente de Zona - Bailando => Enrique Iglesias - Bailando (Spanish Version) [Greatest Hits] sc=70",
   "Bizarrap & Quevedo - Quevedo: Bzrp Music Sessions, Vol. 52 => Bizarrap - Quevedo: Bzrp Music Sessions, Vol. 52/66 [Quevedo: Bzrp Music Sessions, Vol. 52/66] sc=60",
   "Bizarrap & Shakira - Shakira: Bzrp Music Sessions, Vol. 53 => Bizarrap - Shakira: Bzrp Music Sessions, Vol. 53/66 [Shakira: Bzrp Music Sessions, Vol. 53/66] sc=60",
-  "Bruce Springsteen - Streets of Minneapolis => Bruce Springsteen - Streets of Minneapolis (Radio Mix) [Streets of Minneapolis (Radio Mix)] sc=70"
+  "Bruce Springsteen - Streets of Minneapolis => Bruce Springsteen - Streets of Minneapolis (Radio Mix) [Streets of Minneapolis (Radio Mix)] sc=70",
+  "Alan Walker feat. Sophia Somajo - Diamond Heart => Alan Walker - Diamond Heart (feat. Sophia Somajo) (Syn Cole Remix) [Diamond Heart (feat. Sophia Somajo) (Remixes)] sc=70"
  ]
 }
