@@ -66,6 +66,11 @@
       if (!c.length) c = p;
       if (!quiet) toast('Every song in this selection has played. Shuffling them all back in.');
     }
+    // the mix: songs from the Alle playlist, modern hits (2010+), classic hits; tune MIX to change the shares
+    var MIX = [[0.26, function (s) { return s.m; }], [0.14, function (s) { return !s.m && s.y >= 2010; }], [0.60, function (s) { return !s.m && s.y < 2010; }]];
+    var groups = MIX.map(function (m) { return { w: m[0], list: c.filter(m[1]) }; }).filter(function (g) { return g.list.length; });
+    var total = groups.reduce(function (n, g) { return n + g.w; }, 0), r = Math.random() * total;
+    for (var i = 0; i < groups.length; i++) { r -= groups[i].w; if (r <= 0 || i === groups.length - 1) return groups[i].list[Math.floor(Math.random() * groups[i].list.length)]; }
     return c[Math.floor(Math.random() * c.length)];
   }
 
